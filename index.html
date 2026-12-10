@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Beauty Meets Biology Recording Studio | Refinery Aesthetics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+:root{--ink:#1A1A1A;--cream:#F4EFE6;--card:#FBF8F2;--gold:#C8A96E;--gold-lt:#DCC48E;--bronze:#5C4718;--soft:#4A4640;--line:#D9CDB4}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:Jost,system-ui,sans-serif;font-size:18px;line-height:1.55}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--cream);padding:10px 16px;z-index:20}
+.skip:focus{left:8px;top:8px}
+.hero{background:var(--ink);color:var(--cream);text-align:center;padding:44px 24px 40px;border-bottom:1px solid var(--gold)}
+.brand{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:30px;letter-spacing:.42em;margin-right:-.42em;color:#FFFFFF}
+.brand-sub{font-size:13px;letter-spacing:.5em;margin-right:-.5em;text-transform:uppercase;color:var(--gold-lt);margin-top:8px}
+.rule{width:120px;height:1px;background:var(--gold);margin:14px auto 0}
+.hero h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:46px;line-height:1.1;margin:26px 0 6px;color:#FFFFFF}
+.hero h1 em{color:var(--gold-lt);font-style:italic}
+.hero .kicker{font-size:14px;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lt)}
+.lead{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:22px;line-height:1.35;color:#EDE6D8;max-width:720px;margin:14px auto 0}
+main{max-width:1120px;margin:0 auto;padding:28px 24px 48px}
+h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:30px;line-height:1.15;margin-bottom:12px;color:var(--ink)}
+h2::after{content:"";display:block;width:44px;height:1px;background:var(--bronze);margin-top:8px}
+.panel{border:1px solid var(--line);background:var(--card);padding:24px;margin-bottom:22px;box-shadow:0 1px 3px rgba(26,26,26,.08)}
+ol.steps{padding-left:24px}ol.steps li{margin:6px 0;padding-left:4px}ol.steps li::marker{color:var(--bronze);font-weight:500}
+.grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--bronze);margin-bottom:8px;padding:0}
+.pick{display:flex;flex-wrap:wrap;gap:10px}
+.pick label{display:flex;align-items:center;gap:10px;border:1px solid #8E8573;padding:10px 16px;min-height:48px;cursor:pointer;background:#FFFFFF;color:var(--ink)}
+.pick input{width:20px;height:20px;accent-color:#1A1A1A}
+.pick label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#FFFFFF}
+.pick label:has(input:checked) input{accent-color:#DCC48E}
+.stage{position:relative;background:#000;border:1px solid var(--ink);border-top:0;min-height:200px}
+.stage video{display:block;width:100%;max-height:78vh;background:#000;transform:scaleX(-1)}
+.guide{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed rgba(255,255,255,.75);border-right:2px dashed rgba(255,255,255,.75);pointer-events:none;display:none}
+.guide span{position:absolute;bottom:8px;left:8px;right:8px;font-size:13px;line-height:1.3;color:#FFFFFF;background:rgba(0,0,0,.8);padding:4px 6px;text-align:center}
+.prompt{background:#121212;padding:16px 20px 18px;border:1px solid var(--ink);border-top:3px solid var(--gold);min-height:150px}
+.prompt .where{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-lt)}
+.prompt .now{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;color:#FFFFFF;line-height:1.2;margin-top:4px}
+.prompt .next{font-family:"Cormorant Garamond",Georgia,serif;color:#D8D2C6;line-height:1.2;margin-top:8px}
+.big{position:absolute;inset:0;display:none;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:160px;color:var(--gold-lt);background:rgba(0,0,0,.45);pointer-events:none}
+#now .w.said{color:#B9B1A2}#now .w.cur{background:var(--gold-lt);color:#1A1A1A;padding:0 3px;margin:0 -3px}
+.pace{align-self:center;font-size:18px;color:var(--ink);min-width:210px}
+.recdot{position:absolute;right:12px;bottom:12px;background:#7A1F1F;color:#FFFFFF;border:1px solid #E9B3AC;padding:4px 12px;font-size:16px;display:none}
+.controls{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+button,a.btn{font:500 17px Jost,system-ui,sans-serif;letter-spacing:.06em;padding:12px 22px;border:1px solid var(--ink);background:var(--ink);color:#FFFFFF;cursor:pointer;text-decoration:none;display:inline-block;min-height:48px}
+button.ghost,a.btn.ghost{background:transparent;color:var(--ink)}
+button.rec{background:#7A1F1F;border-color:#7A1F1F;color:#FFFFFF}
+button.nextbtn{flex:1 1 220px;font-size:21px;min-height:64px;background:var(--gold-lt);border-color:var(--ink);color:var(--ink)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #1A1A1A;outline-offset:3px;box-shadow:0 0 0 6px #DCC48E}
+#status{font-size:20px;min-height:30px;color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600}
+.meter{height:14px;border:1px solid var(--ink);background:#FFFFFF;max-width:420px}
+.meter span{display:block;height:100%;width:0;background:var(--bronze)}
+.small{font-size:16px;color:var(--soft)}
+ol.script{padding-left:26px}
+ol.script li{font-family:"Cormorant Garamond",Georgia,serif;font-weight:500;font-size:22px;line-height:1.28;padding:7px 10px;color:var(--soft)}
+ol.script li::marker{color:var(--bronze)}
+ol.script li.cur{background:#EFE6D3;color:var(--ink);outline:1px solid var(--bronze)}
+details{margin-top:14px}
+summary{cursor:pointer;color:var(--bronze);font-size:18px;padding:8px 0;font-weight:500}
+textarea{width:100%;min-height:260px;background:#FFFFFF;color:var(--ink);border:1px solid #8E8573;padding:12px;font:400 17px/1.5 Jost,system-ui,sans-serif}
+label.block{display:block;margin:8px 0 6px}
+ul.takes{list-style:none;padding:0}
+ul.takes li{border-top:1px solid var(--line);padding:14px 0}
+ul.takes video{width:100%;max-width:340px;display:block;margin:8px 0;border:1px solid var(--ink)}
+footer{background:var(--ink);color:#EDE6D8;text-align:center;padding:26px 24px;font-size:15px;letter-spacing:.08em}
+footer em{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;color:var(--gold-lt);letter-spacing:0;display:block;margin-bottom:6px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+@media(max-width:600px){
+ body{font-size:17px}.hero{padding:32px 18px 28px}.brand{font-size:22px}.hero h1{font-size:34px}.lead{font-size:19px}
+ main{padding:18px 12px 36px}.panel{padding:18px 14px}
+ .pick label{flex:1 1 100%}
+ .controls button{flex:1 1 44%}
+ .prompt{position:sticky;top:0;z-index:5}
+ .stage video{max-height:62vh}
+}
+@media (prefers-reduced-motion:no-preference){ol.script li{transition:background 200ms ease,color 200ms ease}button,a.btn{transition:transform 200ms ease,box-shadow 200ms ease}button:not(:disabled):hover,a.btn:hover{transform:translateY(-2px);box-shadow:0 8px 16px rgba(26,26,26,.18)}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the studio</a>
+<header class="hero">
+<p class="brand">REFINERY</p>
+<p class="brand-sub">Aesthetics</p>
+<div class="rule" aria-hidden="true"></div>
+<h1>Beauty <em>Meets</em> Biology</h1>
+<p class="kicker">Recording Studio</p>
+<p class="lead">Your lines appear right above the camera, and each word lights up when it is time to say it. The page records you and gives you the file to send back.</p>
+</header>
+<main id="main">
+<section class="panel" aria-labelledby="h-how">
+<h2 id="h-how">How to record</h2>
+<ol class="steps">
+<li>Sit facing a window or a lamp, in a quiet room. Put the camera at eye level, about an arm's length away.</li>
+<li>Choose which video you are recording, and whether to record your face and voice or your voice only. Then press <strong>Turn on camera</strong> (or <strong>Turn on microphone</strong>) and choose Allow.</li>
+<li>Keep your face between the two dashed lines if you see them. That is the part that fits a phone screen.</li>
+<li>Press <strong>Practice</strong> to rehearse. Nothing is recorded. If the words move too fast or too slow, press <strong>Slower</strong> or <strong>Faster</strong>.</li>
+<li>Press <strong>Record</strong>. After the countdown, follow the highlighted word. The page moves to the next line by itself after a short pause. You can still press <strong>Next line</strong> or <strong>Back one line</strong> (or the arrow keys) at any time.</li>
+<li>After the last line, hold a smile for two seconds and press <strong>Stop</strong>.</li>
+<li>Watch your take, then press <strong>Download video</strong> and <strong>Download timing file</strong> and send both back.</li>
+</ol>
+<p class="small" style="margin-top:10px">If you stumble, press Back one line or the left arrow key and say that line again. Do not stop the recording. The extra tries get cut out later. Leave a short pause between lines, and talk the way you would to a client in the chair.</p>
+</section>
+
+<div class="grid">
+<div>
+<section class="panel" aria-labelledby="h-rec">
+<h2 id="h-rec">Record</h2>
+<fieldset>
+<legend>Which video are you recording?</legend>
+<div class="pick" id="pick"></div>
+</fieldset>
+<fieldset>
+<legend>What should be recorded?</legend>
+<div class="pick">
+<label for="r-face"><input type="radio" name="what" id="r-face" value="face" checked>Face and voice</label>
+<label for="r-voice"><input type="radio" name="what" id="r-voice" value="voice">Voice only (no camera)</label>
+</div>
+</fieldset>
+<fieldset>
+<legend>How should the words move?</legend>
+<div class="pick">
+<label for="m-auto"><input type="radio" name="mode" id="m-auto" value="auto" checked>Highlight each word for me (hands-free)</label>
+<label for="m-manual"><input type="radio" name="mode" id="m-manual" value="manual">I press Next line myself</label>
+</div>
+</fieldset>
+<div class="controls" id="pacebox">
+<button id="slower" type="button" class="ghost" aria-label="Slow the highlighting down">Slower</button>
+<button id="faster" type="button" class="ghost" aria-label="Speed the highlighting up">Faster</button>
+<span class="pace" id="pace" role="status" aria-live="polite"></span>
+</div>
+<div class="prompt" id="prompt">
+<p class="where" id="where">Line 1</p>
+<p class="now" id="now"></p>
+<p class="next" id="next"></p>
+</div>
+<div class="stage" id="stage">
+<video id="cam" autoplay muted playsinline aria-label="Live camera preview, shown mirrored"></video>
+<div class="guide" id="guide" aria-hidden="true"><span>Stay between the dashed lines</span></div>
+<div class="big" id="big" aria-hidden="true"></div>
+<div class="recdot" id="recdot" aria-hidden="true">● Recording <span id="clock">0:00</span></div>
+</div>
+<p class="sr" id="live" role="status" aria-live="polite" style="position:absolute;left:-9999px"></p>
+<div class="controls">
+<button id="back" type="button" class="ghost">Back one line</button>
+<button id="nextbtn" type="button" class="nextbtn">Next line</button>
+</div>
+<div class="controls">
+<button id="camon" type="button">Turn on camera</button>
+<button id="practice" type="button" class="ghost">Practice</button>
+<button id="rec" type="button" class="rec" disabled>Record</button>
+<button id="stop" type="button" class="ghost" disabled>Stop</button>
+</div>
+<div class="controls">
+<button id="smaller" type="button" class="ghost" aria-label="Make the script text smaller">Text smaller</button>
+<button id="bigger" type="button" class="ghost" aria-label="Make the script text bigger">Text bigger</button>
+</div>
+<p id="status" role="status" aria-live="polite">Camera is off.</p>
+<p class="small" id="mlabel" style="margin-top:10px">Microphone level</p>
+<div class="meter" role="meter" aria-labelledby="mlabel" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><span id="bar"></span></div>
+</section>
+</div>
+
+<div>
+<section class="panel" aria-labelledby="h-script">
+<h2 id="h-script">Full script</h2>
+<ol class="script" id="script"></ol>
+<details>
+<summary>Change the wording</summary>
+<label class="block" for="edit">One line per paragraph. Leave an empty row between lines.</label>
+<textarea id="edit" spellcheck="true"></textarea>
+<div class="controls">
+<button id="save" type="button">Save wording</button>
+<button id="reset" type="button" class="ghost">Go back to the original</button>
+</div>
+</details>
+</section>
+<section class="panel" aria-labelledby="h-takes">
+<h2 id="h-takes">Your takes</h2>
+<p class="small" id="notakes">No takes yet.</p>
+<ul class="takes" id="takes"></ul>
+<p class="small">Takes stay on this device only until you download them. Closing this page erases any take you have not downloaded.</p>
+</section>
+</div>
+</div>
+</main>
+<footer><em>Because informed decisions begin with education.</em>Refinery Aesthetics · Bancroft, Wisconsin</footer>
+<script>
+(function(){
+var SCRIPTS={
+intro:{name:"Series introduction",file:"bmb-intro",lines:[
+"There\u2019s a lot of fascinating science behind the way we look, age, and respond to aesthetic treatments.",
+"At Refinery Aesthetics, we believe you should understand what\u2019s happening beneath the surface before deciding if a treatment is right for you.",
+"That\u2019s why we\u2019re excited to introduce our new educational series, Beauty Meets Biology.",
+"In each episode, we\u2019ll explore the science behind different aesthetic treatments, how they work with your body, what the research tells us, and what we\u2019re still learning.",
+"Our goal is simple: to help you feel more knowledgeable and confident in the decisions you make for yourself.",
+"No pressure. No hype. Just good science and honest conversations.",
+"Follow along as we explore where beauty meets biology.",
+"Because informed decisions begin with education."]},
+ep1:{name:"Episode 1: Why frown lines form",file:"bmb-ep1-frown-lines",lines:["Pull your eyebrows together, like you're concentrating hard. Feel that pull between your brows?", "Two small muscles do that. The corrugators pull your eyebrows toward each other. The procerus pulls them down.", "Most muscles move bones. These are different. They attach to your skin, so when they tighten, the skin folds into a line.", "When you're young, your skin springs right back. The lines only show while the muscle is working. We call those dynamic lines.", "Over the years, three things add up: folding the same spot again and again, sun exposure, and slowly losing collagen and elastin, the proteins that keep skin firm and stretchy.", "Eventually the skin doesn't bounce back all the way, and the line stays even when your face is relaxed. That is a static line.", "How fast this happens is different for everyone. Your genes, your skin type, and how much sun you've had all play a part.", "So frown lines are not just about skin. They start with muscle. Follow Refinery Aesthetics for the next episode, where we explain how a wrinkle relaxer works on those muscles.", "Because informed decisions begin with education."]},
+ep2:{name:"Episode 2: How a wrinkle relaxer works",file:"bmb-ep2-wrinkle-relaxer",lines:["Last time we learned that frown lines start with muscle. So how does a wrinkle relaxer work?", "A muscle only tightens when a nerve tells it to. Every time you frown, a nerve sends a signal to the muscles between your brows.", "At the end of that nerve, a chemical messenger called acetylcholine is released. It crosses a tiny gap and tells the muscle to tighten.", "A wrinkle relaxer is a purified protein called botulinum toxin type A. It goes by different brand names. You may have heard of Botox, Jeuveau, or Dysport. There are some differences between them, but they all work on the same step in your body.", "A trained provider places a very small amount into the muscle. There, it blocks the nerve ending from releasing that messenger.", "With less signal, the muscle can't tighten as hard, so the skin above it folds less. The muscle is relaxed, not damaged.", "The effect is temporary. Over a few months the nerve endings recover and the signal comes back. How long it lasts is different for everyone.", "These medicines are FDA approved to temporarily improve moderate to severe frown lines between the brows in adults.", "Like any prescription treatment, there are risks. The most common are headache and a temporary drooping eyelid. Serious side effects are rare but possible, and it is not right for everyone. That is why every treatment starts with a consultation.", "Because informed decisions begin with education."]}
+};
+var $=function(id){return document.getElementById(id)};
+var key='ep1',lines=[],idx=0,stream=null,rec=null,chunks=[],t0=0,cues=[],recording=false,takeN=0,size=34,clockT=null,mime='',mode='auto',wpm=135,autoOn=false,lineStart=0,raf=0,spans=[],ends=[],readMs=0,LEAD=700,GAP=1300,voiceOnly=false;
+function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function loadLines(){var s=store('bmb4-script-'+key);var arr=null;if(s){try{arr=JSON.parse(s)}catch(e){}}lines=(arr&&arr.length)?arr:SCRIPTS[key].lines.slice()}
+function say(t){$('status').textContent=t}
+function draw(){
+  var done=idx>=lines.length;
+  $('where').textContent=done?'Finished':('Line '+(idx+1)+' of '+lines.length);
+  var nowEl=$('now');nowEl.textContent='';spans=[];ends=[];
+  if(done){nowEl.textContent='That was the last line. Hold a smile for two seconds, then press Stop.'}
+  else{var ws=lines[idx].split(' '),tot=0,acc=0,wts=ws.map(function(w){var x=w.length+2+(/[.,:;?!]$/.test(w)?4:0);tot+=x;return x});
+    readMs=ws.length*60000/wpm;
+    ws.forEach(function(w,i){var sp=document.createElement('span');sp.className='w';sp.textContent=w;nowEl.appendChild(sp);if(i<ws.length-1)nowEl.appendChild(document.createTextNode(' '));spans.push(sp);acc+=wts[i];ends.push(acc/tot*readMs)})}
+  lineStart=performance.now();
+  $('next').textContent=(!done&&idx+1<lines.length)?('Next: '+lines[idx+1]):'';
+  $('now').style.fontSize=size+'px';$('next').style.fontSize=Math.round(size*0.62)+'px';
+  var lis=$('script').children;for(var i=0;i<lis.length;i++){lis[i].className=(i===idx)?'cur':'';if(i===idx)lis[i].setAttribute('aria-current','true');else lis[i].removeAttribute('aria-current')}
+  $('back').disabled=idx<=0;$('nextbtn').disabled=done;
+  $('live').textContent=$('where').textContent+'. '+$('now').textContent;
+  $('pace').textContent='Pace: '+wpm+' words a minute';$('pacebox').style.display=(mode==='auto')?'flex':'none';
+}
+function tick(){
+  if(!autoOn)return;
+  if(idx<lines.length){
+    var e=performance.now()-lineStart-LEAD,cur=-1;
+    for(var i=0;i<ends.length;i++){if(e>=0&&e<ends[i]){cur=i;break}}
+    if(e>=readMs)cur=ends.length;
+    for(var j=0;j<spans.length;j++){spans[j].className='w'+(cur>=0&&j<cur?' said':'')+(j===cur?' cur':'')}
+    if(e>=readMs+GAP){go(1)}
+  }else{autoOn=false;return}
+  raf=requestAnimationFrame(tick);
+}
+function startAuto(){cancelAnimationFrame(raf);autoOn=(mode==='auto');lineStart=performance.now();if(autoOn)raf=requestAnimationFrame(tick)}
+function stopAuto(){autoOn=false;cancelAnimationFrame(raf)}
+['m-auto','m-manual'].forEach(function(id){$(id).addEventListener('change',function(){mode=$(id).value;stopAuto();draw();say(mode==='auto'?'The words will light up by themselves.':'You move the lines with Next line.');if(recording)startAuto()})});
+$('slower').addEventListener('click',function(){wpm=Math.max(90,wpm-10);store('bmb2-wpm',String(wpm));draw()});
+$('faster').addEventListener('click',function(){wpm=Math.min(190,wpm+10);store('bmb2-wpm',String(wpm));draw()});
+(function(){var w=parseInt(store('bmb2-wpm'),10);if(w>=90&&w<=190)wpm=w})();
+['r-face','r-voice'].forEach(function(id){$(id).addEventListener('change',function(){
+  if(recording){$(voiceOnly?'r-voice':'r-face').checked=true;return}
+  voiceOnly=($(id).value==='voice');
+  if(stream){stream.getTracks().forEach(function(t){t.stop()});stream=null;$('cam').srcObject=null}
+  $('stage').style.display=voiceOnly?'none':'block';$('rec').disabled=true;$('camon').disabled=false;
+  $('camon').textContent=voiceOnly?'Turn on microphone':'Turn on camera';
+  say(voiceOnly?'Voice only. Press Turn on microphone.':'Face and voice. Press Turn on camera.')})});
+function build(){
+  loadLines();idx=0;
+  var ol=$('script');ol.innerHTML='';
+  lines.forEach(function(l){var li=document.createElement('li');li.textContent=l;ol.appendChild(li)});
+  $('edit').value=lines.join('\n\n');draw();
+}
+function go(d){
+  var n=idx+d;if(n<0||n>lines.length)return;idx=n;
+  if(recording)cues.push({line:Math.min(idx+1,lines.length+1),seconds:+((performance.now()-t0)/1000).toFixed(2),text:idx<lines.length?lines[idx]:'(end)'});
+  draw();
+}
+Object.keys(SCRIPTS).forEach(function(k,i){
+  var lab=document.createElement('label'),inp=document.createElement('input');
+  inp.type='radio';inp.name='which';inp.value=k;inp.id='which-'+k;if(k===key)inp.checked=true;lab.htmlFor=inp.id;
+  inp.addEventListener('change',function(){if(recording){inp.checked=false;$('which-'+key).checked=true;return}stopAuto();key=k;build();say('Showing: '+SCRIPTS[k].name+'.')});
+  lab.appendChild(inp);lab.appendChild(document.createTextNode(SCRIPTS[k].name));$('pick').appendChild(lab);
+});
+$('nextbtn').addEventListener('click',function(){go(1)});
+$('back').addEventListener('click',function(){go(-1)});
+document.addEventListener('keydown',function(e){
+  var t=e.target.tagName;if(t==='TEXTAREA'||t==='INPUT'||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==='ArrowRight'){e.preventDefault();go(1)}else if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}
+});
+$('bigger').addEventListener('click',function(){size=Math.min(60,size+4);draw()});
+$('smaller').addEventListener('click',function(){size=Math.max(20,size-4);draw()});
+$('save').addEventListener('click',function(){
+  var arr=$('edit').value.split(/\n\s*\n/).map(function(s){return s.replace(/\s+/g,' ').trim()}).filter(Boolean);
+  if(!arr.length){say('The script is empty, so nothing was saved.');return}
+  store('bmb4-script-'+key,JSON.stringify(arr));build();say('New wording saved on this device.');
+});
+$('reset').addEventListener('click',function(){store('bmb4-script-'+key,null);build();say('Back to the original wording.')});
+
+function guide(){
+  var v=$('cam'),g=$('guide');if(!v.videoWidth){g.style.display='none';return}
+  var ar=v.videoWidth/v.videoHeight;if(ar<=0.6){g.style.display='none';return}
+  var w=v.clientHeight*9/16;g.style.width=w+'px';g.style.marginLeft=(-w/2)+'px';g.style.display='block';
+}
+window.addEventListener('resize',guide);
+$('cam').addEventListener('loadedmetadata',guide);
+$('cam').addEventListener('resize',guide);
+
+function meter(s){
+  try{
+    var AC=window.AudioContext||window.webkitAudioContext,ac=new AC(),src=ac.createMediaStreamSource(s),an=ac.createAnalyser();
+    an.fftSize=512;src.connect(an);var buf=new Uint8Array(an.fftSize);
+    (function loop(){an.getByteTimeDomainData(buf);var m=0;for(var i=0;i<buf.length;i++){var d=Math.abs(buf[i]-128);if(d>m)m=d}
+      var p=Math.min(100,Math.round(m/128*220));$('bar').style.width=p+'%';$('meter').setAttribute('aria-valuenow',p);
+      if(stream)setTimeout(loop,90)})();
+  }catch(e){}
+}
+$('camon').addEventListener('click',function(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say('This browser cannot use the camera from this page. Open the page in Chrome on a computer.');return}
+  say(voiceOnly?'Asking for the microphone. Choose Allow.':'Asking for the camera and microphone. Choose Allow.');
+  navigator.mediaDevices.getUserMedia({video:voiceOnly?false:{facingMode:'user',width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:{echoCancellation:true,noiseSuppression:true}})
+  .then(function(s){stream=s;if(!voiceOnly)$('cam').srcObject=s;$('rec').disabled=false;$('camon').disabled=true;meter(s);
+    say((voiceOnly?'Microphone is on.':'Camera and microphone are on.')+' Talk and watch the level bar move, then press Practice or Record.')})
+  .catch(function(e){say('The camera or microphone was blocked ('+e.name+'). Allow them in the browser address bar, then press Turn on camera again.')});
+});
+$('practice').addEventListener('click',function(){if(recording)return;idx=0;draw();startAuto();say(mode==='auto'?'Practice mode. Nothing is being recorded. Follow the highlighted word.':'Practice mode. Nothing is being recorded. Press Next line to move through the script.');$('nextbtn').focus()});
+
+function pickMime(){
+  var c=voiceOnly?['audio/mp4','audio/webm;codecs=opus','audio/webm']:['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];
+  for(var i=0;i<c.length;i++){if(window.MediaRecorder&&MediaRecorder.isTypeSupported(c[i]))return c[i]}return ''}
+function fmt(s){s=Math.floor(s);return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)}
+$('rec').addEventListener('click',function(){
+  if(!stream||recording)return;
+  if(!window.MediaRecorder){say('This browser cannot record video from this page. Open the page in Chrome on a computer.');return}
+  idx=0;draw();$('rec').disabled=true;
+  var n=3,big=$('big');big.style.display='flex';big.textContent=n;say('Recording starts in 3.');
+  var cd=setInterval(function(){n--;if(n>0){big.textContent=n;say('Recording starts in '+n+'.')}else{clearInterval(cd);big.style.display='none';start()}},1000);
+});
+function start(){
+  mime=pickMime();chunks=[];
+  try{rec=new MediaRecorder(stream,mime?(voiceOnly?{mimeType:mime,audioBitsPerSecond:192000}:{mimeType:mime,videoBitsPerSecond:8000000,audioBitsPerSecond:192000}):undefined)}
+  catch(e){say('Recording could not start ('+e.name+').');$('rec').disabled=false;return}
+  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+  rec.onstop=finish;rec.start(1000);
+  recording=true;t0=performance.now();cues=[{line:1,seconds:0,text:lines[0]}];
+  $('stop').disabled=false;$('recdot').style.display='block';
+  clockT=setInterval(function(){$('clock').textContent=fmt((performance.now()-t0)/1000)},500);
+  draw();startAuto();say(mode==='auto'?'Recording. Follow the highlighted word.':'Recording. Read the line at the top, then press Next line.');$('nextbtn').focus();
+}
+$('stop').addEventListener('click',function(){if(rec&&recording){stopAuto();recording=false;clearInterval(clockT);rec.stop();$('stop').disabled=true;$('recdot').style.display='none';say('Saving your take.')}});
+function finish(){
+  takeN++;var wasVoice=voiceOnly,type=(rec.mimeType||mime||(wasVoice?'audio/webm':'video/webm')).split(';')[0],ext=type.indexOf('mp4')>-1?(wasVoice?'m4a':'mp4'):'webm';
+  var blob=new Blob(chunks,{type:type}),url=URL.createObjectURL(blob),base=SCRIPTS[key].file+(voiceOnly?'-voice':'')+'-take'+takeN;
+  var dur=+((performance.now()-t0)/1000).toFixed(1);
+  var meta={script:SCRIPTS[key].name,take:takeN,format:type,seconds:dur,note:'Each entry is when that line came up on screen.',cues:cues};
+  var curl=URL.createObjectURL(new Blob([JSON.stringify(meta,null,1)],{type:'application/json'}));
+  var li=document.createElement('li'),h=document.createElement('p');
+  h.textContent=SCRIPTS[key].name+', take '+takeN+' ('+fmt(dur)+', '+(blob.size/1048576).toFixed(1)+' MB)';
+  var v=document.createElement(wasVoice?'audio':'video');v.controls=true;if(!wasVoice)v.playsInline=true;else{v.style.width='100%';v.style.maxWidth='340px';v.style.display='block';v.style.margin='8px 0'}v.src=url;v.setAttribute('aria-label','Playback of take '+takeN);
+  var a=document.createElement('a');a.className='btn';a.href=url;a.download=base+'.'+ext;a.textContent=wasVoice?'Download recording':'Download video';a.setAttribute('aria-label',(wasVoice?'Download voice recording of take ':'Download video of take ')+takeN);
+  var b=document.createElement('a');b.className='btn ghost';b.href=curl;b.download=base+'-timing.json';b.textContent='Download timing file';b.setAttribute('aria-label','Download timing file for take '+takeN);
+  var c=document.createElement('div');c.className='controls';c.appendChild(a);c.appendChild(b);
+  li.appendChild(h);li.appendChild(v);li.appendChild(c);$('takes').insertBefore(li,$('takes').firstChild);
+  $('notakes').style.display='none';$('rec').disabled=false;idx=0;draw();
+  say('Take '+takeN+' is ready under Your takes. Watch it, then download the video and the timing file.');
+}
+window.addEventListener('beforeunload',function(e){if(recording||takeN>0){e.preventDefault();e.returnValue=''}});
+build();
+})();
+</script>
+<script>
+(function(){
+  var id='bmb-recording-studio';
+  function send(){try{parent.postMessage({id:id,type:'iframe-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}
+  if(window.ResizeObserver){new ResizeObserver(send).observe(document.body)}
+  window.addEventListener('load',send);window.addEventListener('resize',send);
+})();
+</script>
+</body>
+</html>
