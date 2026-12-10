@@ -34,6 +34,20 @@ legend{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--
 .pick input{width:20px;height:20px;accent-color:#1A1A1A}
 .pick label:has(input:checked){border-color:var(--ink);background:var(--ink);color:#FFFFFF}
 .pick label:has(input:checked) input{accent-color:#DCC48E}
+.pick.lib{flex-direction:column;gap:8px}
+.pick.lib label{width:100%;justify-content:flex-start}
+.libtitle{flex:1 1 auto}
+.libgroup{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;font-size:21px;color:var(--ink);margin-top:10px}
+.libgroup:first-child{margin-top:0}
+.badge{flex:0 0 auto;font-size:13px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--ink);color:var(--ink);background:#FFFFFF;white-space:nowrap}
+.badge.b-ready-to-record{background:var(--gold-lt);color:var(--ink)}
+.badge.b-draft{border-style:dashed;color:var(--soft);border-color:var(--soft)}
+.badge.b-approved,.badge.b-posted{background:var(--ink);color:#FFFFFF}
+.pick label:has(input:checked) .badge{border-color:#FFFFFF}
+.pick label:has(input:checked) .badge.b-draft,.pick label:has(input:checked) .badge.b-recorded{background:var(--ink);color:#FFFFFF}
+.libnote{font-size:16px;color:var(--soft);margin-top:10px;padding:10px 12px;border-left:0;background:#F4EFE6;border:1px solid var(--line)}
+.libnote.warn{border:1px dashed #7A1F1F;color:#7A1F1F;background:#FFFFFF}
+@media(max-width:600px){.pick.lib label{flex-wrap:wrap}}
 .stage{position:relative;background:#000;border:1px solid var(--ink);border-top:0;min-height:200px}
 .stage video{display:block;width:100%;max-height:78vh;background:#000;transform:scaleX(-1)}
 .guide{position:absolute;top:0;bottom:0;left:50%;border-left:2px dashed rgba(255,255,255,.75);border-right:2px dashed rgba(255,255,255,.75);pointer-events:none;display:none}
@@ -98,7 +112,7 @@ footer em{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;color:va
 <h2 id="h-how">How to record</h2>
 <ol class="steps">
 <li>Sit facing a window or a lamp, in a quiet room. Put the camera at eye level, about an arm's length away.</li>
-<li>Choose which video you are recording, and whether to record your face and voice or your voice only. Then press <strong>Turn on camera</strong> (or <strong>Turn on microphone</strong>) and choose Allow.</li>
+<li>Choose a script from the library, and whether to record your face and voice or your voice only. Then press <strong>Turn on camera</strong> (or <strong>Turn on microphone</strong>) and choose Allow.</li>
 <li>Keep your face between the two dashed lines if you see them. That is the part that fits a phone screen.</li>
 <li>Press <strong>Practice</strong> to rehearse. Nothing is recorded. If the words move too fast or too slow, press <strong>Slower</strong> or <strong>Faster</strong>.</li>
 <li>Press <strong>Record</strong>. After the countdown, follow the highlighted word. The page moves to the next line by itself after a short pause. You can still press <strong>Next line</strong> or <strong>Back one line</strong> (or the arrow keys) at any time.</li>
@@ -113,8 +127,9 @@ footer em{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;color:va
 <section class="panel" aria-labelledby="h-rec">
 <h2 id="h-rec">Record</h2>
 <fieldset>
-<legend>Which video are you recording?</legend>
-<div class="pick" id="pick"></div>
+<legend>Script library: choose a script</legend>
+<div class="pick lib" id="pick"></div>
+<p class="libnote" id="libnote" role="status" aria-live="polite"></p>
 </fieldset>
 <fieldset>
 <legend>What should be recorded?</legend>
@@ -191,25 +206,17 @@ footer em{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;color:va
 </div>
 </main>
 <footer><em>Because informed decisions begin with education.</em>Refinery Aesthetics · Bancroft, Wisconsin</footer>
+<script src="scripts.js"></script>
 <script>
 (function(){
-var SCRIPTS={
-intro:{name:"Series introduction",file:"bmb-intro",lines:[
-"There\u2019s a lot of fascinating science behind the way we look, age, and respond to aesthetic treatments.",
-"At Refinery Aesthetics, we believe you should understand what\u2019s happening beneath the surface before deciding if a treatment is right for you.",
-"That\u2019s why we\u2019re excited to introduce our new educational series, Beauty Meets Biology.",
-"In each episode, we\u2019ll explore the science behind different aesthetic treatments, how they work with your body, what the research tells us, and what we\u2019re still learning.",
-"Our goal is simple: to help you feel more knowledgeable and confident in the decisions you make for yourself.",
-"No pressure. No hype. Just good science and honest conversations.",
-"Follow along as we explore where beauty meets biology.",
-"Because informed decisions begin with education."]},
-ep1:{name:"Episode 1: Why frown lines form",file:"bmb-ep1-frown-lines",lines:["Pull your eyebrows together, like you're concentrating hard. Feel that pull between your brows?", "Two small muscles do that. The corrugators pull your eyebrows toward each other. The procerus pulls them down.", "Most muscles move bones. These are different. They attach to your skin, so when they tighten, the skin folds into a line.", "When you're young, your skin springs right back. The lines only show while the muscle is working. We call those dynamic lines.", "Over the years, three things add up: folding the same spot again and again, sun exposure, and slowly losing collagen and elastin, the proteins that keep skin firm and stretchy.", "Eventually the skin doesn't bounce back all the way, and the line stays even when your face is relaxed. That is a static line.", "How fast this happens is different for everyone. Your genes, your skin type, and how much sun you've had all play a part.", "So frown lines are not just about skin. They start with muscle. Follow Refinery Aesthetics for the next episode, where we explain how a wrinkle relaxer works on those muscles.", "Because informed decisions begin with education."]},
-ep2:{name:"Episode 2: How a wrinkle relaxer works",file:"bmb-ep2-wrinkle-relaxer",lines:["Last time we learned that frown lines start with muscle. So how does a wrinkle relaxer work?", "A muscle only tightens when a nerve tells it to. Every time you frown, a nerve sends a signal to the muscles between your brows.", "At the end of that nerve, a chemical messenger called acetylcholine is released. It crosses a tiny gap and tells the muscle to tighten.", "A wrinkle relaxer is a purified protein called botulinum toxin type A. It goes by different brand names. You may have heard of Botox, Jeuveau, or Dysport. There are some differences between them, but they all work on the same step in your body.", "A trained provider places a very small amount into the muscle. There, it blocks the nerve ending from releasing that messenger.", "With less signal, the muscle can't tighten as hard, so the skin above it folds less. The muscle is relaxed, not damaged.", "The effect is temporary. Over a few months the nerve endings recover and the signal comes back. How long it lasts is different for everyone.", "These medicines are FDA approved to temporarily improve moderate to severe frown lines between the brows in adults.", "Like any prescription treatment, there are risks. The most common are headache and a temporary drooping eyelid. Serious side effects are rare but possible, and it is not right for everyone. That is why every treatment starts with a consultation.", "Because informed decisions begin with education."]}
-};
+var LIB=(window.BMB_SCRIPTS||[]),SCRIPTS={},ORDER=['Ready to record','Draft','Recorded','Approved','Posted'];
+LIB.forEach(function(x){if(x&&x.id&&x.lines&&x.lines.length){SCRIPTS[x.id]={name:x.title,file:x.file||('bmb-'+x.id),lines:x.lines,status:ORDER.indexOf(x.status)>=0?x.status:'Draft',note:x.note||'',updated:x.updated||'',posted:x.posted||''}}});
+function skey(k){return 'bmb-lib-'+k+'-'+SCRIPTS[k].updated}
+function firstKey(){var ks=Object.keys(SCRIPTS);for(var i=0;i<ks.length;i++){if(SCRIPTS[ks[i]].status==='Ready to record')return ks[i]}return ks[0]}
 var $=function(id){return document.getElementById(id)};
-var key='ep1',lines=[],idx=0,stream=null,rec=null,chunks=[],t0=0,cues=[],recording=false,takeN=0,size=34,clockT=null,mime='',mode='auto',wpm=135,autoOn=false,lineStart=0,raf=0,spans=[],ends=[],readMs=0,LEAD=700,GAP=1300,voiceOnly=false;
+var key=firstKey(),lines=[],idx=0,stream=null,rec=null,chunks=[],t0=0,cues=[],recording=false,takeN=0,size=34,clockT=null,mime='',mode='auto',wpm=135,autoOn=false,lineStart=0,raf=0,spans=[],ends=[],readMs=0,LEAD=700,GAP=1300,voiceOnly=false;
 function store(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
-function loadLines(){var s=store('bmb4-script-'+key);var arr=null;if(s){try{arr=JSON.parse(s)}catch(e){}}lines=(arr&&arr.length)?arr:SCRIPTS[key].lines.slice()}
+function loadLines(){var s=store(skey(key));var arr=null;if(s){try{arr=JSON.parse(s)}catch(e){}}lines=(arr&&arr.length)?arr:SCRIPTS[key].lines.slice()}
 function say(t){$('status').textContent=t}
 function draw(){
   var done=idx>=lines.length;
@@ -262,12 +269,21 @@ function go(d){
   if(recording)cues.push({line:Math.min(idx+1,lines.length+1),seconds:+((performance.now()-t0)/1000).toFixed(2),text:idx<lines.length?lines[idx]:'(end)'});
   draw();
 }
-Object.keys(SCRIPTS).forEach(function(k,i){
-  var lab=document.createElement('label'),inp=document.createElement('input');
-  inp.type='radio';inp.name='which';inp.value=k;inp.id='which-'+k;if(k===key)inp.checked=true;lab.htmlFor=inp.id;
-  inp.addEventListener('change',function(){if(recording){inp.checked=false;$('which-'+key).checked=true;return}stopAuto();key=k;build();say('Showing: '+SCRIPTS[k].name+'.')});
-  lab.appendChild(inp);lab.appendChild(document.createTextNode(SCRIPTS[k].name));$('pick').appendChild(lab);
+function fmtDate(d){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||'');if(!m)return d||'';return ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+m[2]-1]+' '+(+m[3])+', '+m[1]}
+function showNote(){var S=SCRIPTS[key],t=S.status+'. '+(S.note||'');if(S.status==='Posted'&&S.posted)t='Posted '+fmtDate(S.posted)+'. '+(S.note||'');$('libnote').textContent=t;$('libnote').className='libnote'+(S.status==='Draft'?' warn':'')}
+ORDER.forEach(function(st){
+  var ks=Object.keys(SCRIPTS).filter(function(k){return SCRIPTS[k].status===st});if(!ks.length)return;
+  var h=document.createElement('p');h.className='libgroup';h.textContent=st+' ('+ks.length+')';$('pick').appendChild(h);
+  ks.forEach(function(k){
+    var S=SCRIPTS[k],lab=document.createElement('label'),inp=document.createElement('input'),tx=document.createElement('span'),bd=document.createElement('span');
+    inp.type='radio';inp.name='which';inp.value=k;inp.id='which-'+k;if(k===key)inp.checked=true;lab.htmlFor=inp.id;
+    inp.addEventListener('change',function(){if(recording){inp.checked=false;$('which-'+key).checked=true;return}stopAuto();key=k;build();showNote();say('Showing: '+S.name+'. Status: '+S.status+'.')});
+    tx.className='libtitle';tx.textContent=S.name;
+    bd.className='badge b-'+st.toLowerCase().replace(/ /g,'-');bd.textContent=(st==='Posted'&&S.posted)?'Posted '+fmtDate(S.posted):st;
+    lab.appendChild(inp);lab.appendChild(tx);lab.appendChild(bd);$('pick').appendChild(lab);
+  });
 });
+showNote();
 $('nextbtn').addEventListener('click',function(){go(1)});
 $('back').addEventListener('click',function(){go(-1)});
 document.addEventListener('keydown',function(e){
@@ -279,9 +295,9 @@ $('smaller').addEventListener('click',function(){size=Math.max(20,size-4);draw()
 $('save').addEventListener('click',function(){
   var arr=$('edit').value.split(/\n\s*\n/).map(function(s){return s.replace(/\s+/g,' ').trim()}).filter(Boolean);
   if(!arr.length){say('The script is empty, so nothing was saved.');return}
-  store('bmb4-script-'+key,JSON.stringify(arr));build();say('New wording saved on this device.');
+  store(skey(key),JSON.stringify(arr));build();say('New wording saved on this device.');
 });
-$('reset').addEventListener('click',function(){store('bmb4-script-'+key,null);build();say('Back to the original wording.')});
+$('reset').addEventListener('click',function(){store(skey(key),null);build();say('Back to the original wording.')});
 
 function guide(){
   var v=$('cam'),g=$('guide');if(!v.videoWidth){g.style.display='none';return}

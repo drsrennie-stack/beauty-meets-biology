@@ -64,3 +64,13 @@ Focus indicator: 3px ink outline plus light gold ring, visible on cream, white a
 - The camera only works on a secure (https) address such as GitHub Pages, or from a file opened in Chrome or Edge on a computer.
 
 Reviewer: Claude (automated checks); human review pending.
+
+## Update: December 10, 2026 (script library)
+
+Files covered: index.html, scripts.js. The script picker is now a library grouped by status.
+
+- Each script is a radio button in one fieldset with a legend. Group headings and status badges are text, so status never depends on color alone (Draft also uses a dashed border).
+- Choosing a script announces its name and status through the live region, and a status note under the list explains what the status means for that script.
+- Contrast: badge text ink #1A1A1A on white 17.4:1 and on light gold #DCC48E 10.2:1; draft badge #4A4640 on white 9.3:1; white on ink 17.4:1; draft warning text #7A1F1F on white 10.3:1. All pass AAA.
+- Tested in Chromium at 1280 px and 390 px with a simulated camera: no script errors, no sideways scrolling, keyboard arrow keys move between scripts.
+- Still owed: real phone test and a screen reader pass.
