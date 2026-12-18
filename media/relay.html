@@ -1,0 +1,9 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Media relay</title></head><body><p>Media relay</p>
+<script>
+window.addEventListener('message', async (e) => {
+  if (!e.data || !e.data.want) return;
+  const r = await fetch(e.data.want); const b = await r.arrayBuffer();
+  e.source.postMessage({name: e.data.want.split('/').pop(), buf: b}, '*', [b]);
+});
+if (window.opener) window.opener.postMessage({relayReady: true}, '*');
+</script></body></html>
