@@ -38,7 +38,7 @@ body .ra .hero-img+.hero h1{margin:14px 0 14px}
 body .ra .hero-img+.hero p.lead{font-size:16px;margin-bottom:28px;max-width:600px}
 body .ra section[aria-labelledby="h-room"] .bg{display:none}
 /* soft light on dark sections, soft shadow on light ones */
-body .ra{--beam:linear-gradient(118deg,transparent 43%,rgba(255,244,228,.05) 49%,rgba(255,244,228,.085) 52%,rgba(255,244,228,.03) 57%,transparent 62%,rgba(255,244,228,.06) 66%,rgba(255,244,228,.13) 70%,rgba(255,244,228,.045) 76%,transparent 81%,rgba(255,244,228,.09) 88%,transparent 95%);
+body .ra{--beam:linear-gradient(118deg,transparent 43%,rgba(255,200,135,.05) 49%,rgba(255,200,135,.085) 52%,rgba(255,200,135,.03) 57%,transparent 62%,rgba(255,200,135,.06) 66%,rgba(255,200,135,.13) 70%,rgba(255,200,135,.045) 76%,transparent 81%,rgba(255,200,135,.09) 88%,transparent 95%);
 --shade:linear-gradient(118deg,transparent 38%,rgba(92,74,52,.05) 43%,rgba(92,74,52,.1) 47%,rgba(92,74,52,.04) 52%,transparent 57%,rgba(92,74,52,.07) 63%,rgba(92,74,52,.13) 67%,rgba(92,74,52,.05) 73%,transparent 78%,rgba(92,74,52,.1) 86%,transparent 94%)}
 body .ra .on-dark:not(.hero-img+.hero){background-image:linear-gradient(200deg,rgba(26,26,26,0) 10%,rgba(26,26,26,.55) 48%,#1a1a1a 80%),var(--beam)}
 body .ra main:has(.hero-img){background-image:linear-gradient(200deg,rgba(26,26,26,0) 10%,rgba(26,26,26,.55) 48%,#1a1a1a 80%),var(--beam);background-size:100% 760px;background-repeat:no-repeat}
