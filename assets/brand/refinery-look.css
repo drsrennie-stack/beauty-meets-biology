@@ -53,3 +53,10 @@ body .ra .rc-name{font-size:15px!important}
 .block-type--code:has(link[href*="refinery-look"]),.block-type--code:has(>.block>.ra),
 .block-type--code:has(link[href*="refinery-look"])>.block,.block-type--code>.block:has(>.ra){padding:0!important}
 .block-type--code:has(link[href*="refinery-look"]):not(:has(.ra)){height:0;min-height:0;overflow:hidden}
+
+/* Small fixes */
+.ra [hidden]{display:none!important}
+.ra .badge,.ra p.badge{display:inline-block!important;width:auto!important}
+.ra ol.steps li::before,.ra .num{font-family:'Montserrat',Arial,sans-serif!important;font-size:18px!important;font-weight:500}
+/* Gift card page: the Christmas question is out of season */
+.ra section[aria-labelledby="gc-q"] .card:first-child{display:none}
