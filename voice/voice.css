@@ -48,3 +48,9 @@ input{width:100%;font:400 18px Montserrat,sans-serif;padding:13px;border-radius:
 .btns.two{margin-top:10px}.btns.two button{min-height:54px}.btns.two .main{font-size:18px}
 .stage #review{height:64px;display:flex;align-items:center}.stage #review audio{margin:0}
 .stage button:disabled{opacity:.55}
+.top{display:flex;align-items:center;gap:14px}.top button{min-height:48px;padding:8px 14px;font-size:16px;flex:none}.top h2{margin:0;font-size:17px}
+.stage h2:focus{outline:none}
+#home{flex:1;min-height:0;overflow-y:auto}#home .logo{width:190px;margin:4px auto 14px}#home h2{text-align:center;margin:0}
+#home .list{gap:8px}#home .list button{min-height:54px;padding:8px 16px;font-size:16px}
+#home .logo{width:160px;margin:0 auto 10px}#home .list button{min-height:52px}#home .status{margin:4px 0}
+#home .sent{border-color:#575047;background:#2A2723}#home .sent .tag{background:#E0C8A7;color:#1A1A1A;border-radius:6px;padding:4px 10px}
