@@ -56,7 +56,8 @@ body .ra .rc-name{font-size:15px!important}
 
 /* Small fixes */
 .ra [hidden]{display:none!important}
-.ra .badge,.ra p.badge{display:inline-block!important;width:auto!important}
+.ra .badge,.ra p.badge{display:inline-block!important;width:fit-content!important;justify-self:start;align-self:start}
 .ra ol.steps li::before,.ra .num{font-family:'Montserrat',Arial,sans-serif!important;font-size:18px!important;font-weight:500}
+body .ra .on-dark2 .note,body .ra .on-dark .note{color:#e0d6c8}
 /* Gift card page: the Christmas question is out of season */
 .ra section[aria-labelledby="gc-q"] .card:first-child{display:none}
