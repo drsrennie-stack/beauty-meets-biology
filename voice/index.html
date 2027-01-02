@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Record your voice | Refinery Aesthetics</title>
+<link rel="icon" href="../assets/brand/refinery-tab-icon.png"><link rel="stylesheet" href="voice.css"></head>
+<body><a class="skip" href="#main">Skip to recording</a>
+<div class="wrap">
+<header><img class="logo" src="../assets/brand/refinery-logo-light.webp" alt="Refinery Aesthetics">
+<h1>Record your voice</h1>
+<p class="sub">Tap the button and read each word as it lights up. Start over as many times as you like, then send the one you love.</p></header>
+<main id="main">
+<p class="card" id="lock" role="alert" hidden></p>
+<div id="app" hidden>
+<section class="card" aria-labelledby="hs"><h2 id="hs">1. Choose a script</h2><ul class="list" id="list"></ul></section>
+<section class="card" aria-labelledby="hr" id="rec-card"><h2 id="hr">2. Record</h2>
+<p class="small" id="note"></p>
+<div class="count" id="count" aria-hidden="true" hidden></div>
+<div class="kara" id="kara"></div>
+<p class="status" id="status" role="status" aria-live="polite"></p>
+<button id="go" class="main big" type="button">Record</button>
+<div class="meter" id="meter" hidden aria-hidden="true"><span id="bar"></span></div>
+<div class="row" id="pace"><button type="button" id="slow">Slower words</button><button type="button" id="fast">Faster words</button></div>
+<div id="review" hidden><h2 style="margin-top:20px">3. Listen</h2><audio id="play" controls aria-label="Your recording"></audio>
+<div class="row"><button type="button" id="again">Start over</button><button type="button" id="send" class="main">Send this one</button></div></div>
+</section>
+<p class="small">Tips: a quiet room, and the phone about a hand's length from your mouth. Start talking right after the countdown. You can change words to sound more like you.</p>
+</div></main></div>
+<script src="api.js"></script>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},S=[],cur=null,sent={},pace=1,stream=null,rec=null,blob=null,secs=0,t0=0,raf=0,timer=0,state='idle',words=[],wake=null;
+try{sent=JSON.parse(localStorage.getItem('voice-sent-'+Voice.project)||'{}')}catch(e){}
+function say(t){$('status').textContent=t}
+function lock(t){$('lock').textContent=t;$('lock').hidden=false;$('app').hidden=true}
+if(!Voice.key){lock('This link is missing its last part. Please open the full link you were sent.');return}
+Voice.call({action:'scripts'}).then(function(j){S=j.scripts;$('app').hidden=false;list();pick(S.filter(function(s){return !s.wait&&!sent[s.id]})[0]||S[0])})
+.catch(function(e){lock(e.message==='locked'?'This link did not work. Please open the full link you were sent.':'The scripts did not load. Check your connection and refresh the page.')});
+function list(){$('list').textContent='';S.forEach(function(s){var li=document.createElement('li'),b=document.createElement('button');b.type='button';
+ var n=document.createElement('span');n.textContent=s.name;var t=document.createElement('span');t.className='tag';t.textContent=s.wait?'Not ready yet':sent[s.id]?'\u2713 Sent'+(sent[s.id]>1?' '+sent[s.id]:''):'To record';
+ b.append(n,t);b.disabled=!!s.wait||state!=='idle';if(s===cur)b.setAttribute('aria-current','true');b.onclick=function(){if(blob&&!confirmLeave())return;pick(s);$('rec-card').scrollIntoView()};li.appendChild(b);$('list').appendChild(li)})}
+var leaveOk=false;function confirmLeave(){if(leaveOk){leaveOk=false;return true}leaveOk=true;say('You have a recording you have not sent. Tap the script again to leave it, or send it first.');return false}
+function pick(s){cur=s;clear();$('note').textContent=s.note||'';draw();list();say('')}
+function draw(){var k=$('kara');k.textContent='';words=[];var t=0;cur.lines.forEach(function(l,i){var p=document.createElement('p');l.split(' ').forEach(function(w,j){var e=document.createElement('span');e.textContent=w;p.append(e,' ');
+ var c=w.replace(/[^a-z0-9]/gi,'').length,d=(.14+c*.047)*(/[.?!]/.test(w)?1:1);words.push({e:e,p:p,t:t,line:i});t+=d;if(/,$/.test(w))t+=.16;if(/[.?!]"?$/.test(w))t+=.38});k.appendChild(p)});words.end=t}
+function clear(){blob=null;leaveOk=false;$('review').hidden=true;$('go').hidden=false;$('pace').hidden=false;$('go').textContent='Record';$('go').className='main big';if($('play').src){URL.revokeObjectURL($('play').src);$('play').removeAttribute('src')}}
+function light(t){var c=-1;for(var i=0;i<words.length;i++)if(t>=words[i].t/pace)c=i;words.forEach(function(w,i){w.e.className=i===c?'cur':i<c?'said':''});Array.prototype.forEach.call($('kara').children,function(p,i){p.classList.toggle('on',c>=0&&words[c].line===i)})}
+function mic(){if(stream&&stream.active)return Promise.resolve();
+ if(!navigator.mediaDevices||!window.MediaRecorder)return Promise.reject(new Error('no'));
+ return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(s){stream=s;
+ try{var ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser(),buf=new Uint8Array(512);an.fftSize=512;ac.createMediaStreamSource(s).connect(an);(function m(){an.getByteTimeDomainData(buf);var p=0;for(var i=0;i<512;i++)p=Math.max(p,Math.abs(buf[i]-128));$('bar').style.width=Math.min(100,p/128*170)+'%';requestAnimationFrame(m)})()}catch(e){}})}
+function start(){state='wait';list();$('go').disabled=true;say('Allow the microphone if your phone asks.');
+ mic().then(function(){$('go').disabled=false;$('go').textContent='Cancel';$('pace').hidden=true;$('meter').hidden=false;$('hr').scrollIntoView();var n=3;$('count').hidden=false;$('count').textContent=n;say('Get ready.');state='count';
+  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){wake=w}).catch(function(){});
+  timer=setInterval(function(){n--;if(n){$('count').textContent=n;return}clearInterval(timer);$('count').hidden=true;record()},900)})
+ .catch(function(e){state='idle';$('go').disabled=false;list();say(e&&e.message==='no'?'This browser cannot record. Open this link in Safari or Chrome.':'The microphone is blocked. If you opened this from Messenger or Facebook, open the link in Safari or Chrome. Otherwise allow the microphone in your browser settings, then tap Record again.')})}
+function record(){var ty=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0],ch=[];
+ rec=new MediaRecorder(stream,ty?{mimeType:ty,audioBitsPerSecond:160000}:{});var r=rec;r.keep=true;r.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
+ r.onstop=function(){blob=new Blob(ch,{type:(r.mimeType||ty||'audio/mp4').split(';')[0]});$('play').src=URL.createObjectURL(blob);$('go').hidden=true;$('pace').hidden=true;$('review').hidden=false;say('Saved on this page. Listen, then send it or start over.');$('play').focus()};
+ r.start();state='rec';t0=performance.now();say('Recording. Read along.');$('go').textContent='Stop';$('go').className='stop big';
+ (function f(){if(state!=='rec')return;var t=(performance.now()-t0)/1000;light(t);if(t>words.end/pace+2.5)return stop();raf=requestAnimationFrame(f)})()}
+function stop(){secs=(performance.now()-t0)/1000;state='idle';cancelAnimationFrame(raf);light(-1);$('meter').hidden=true;if(wake){wake.release();wake=null}rec.stop();
+ stream.getTracks().forEach(function(t){t.stop()});stream=null;list()}
+$('go').onclick=function(){if(state==='idle')start();else if(state==='rec')stop();else if(state==='count'){clearInterval(timer);$('count').hidden=true;$('meter').hidden=true;state='idle';clear();list();say('Canceled.')}};
+$('again').onclick=function(){clear();start()};
+function setPace(d){pace=Math.max(.6,Math.min(1.5,pace+d));say('Word speed: '+Math.round(pace*100)+'%')}
+$('slow').onclick=function(){setPace(-.1)};$('fast').onclick=function(){setPace(.1)};
+$('send').onclick=function(){if(!blob)return;var f=new FormData();f.append('action','send');f.append('script',cur.id);f.append('seconds',secs.toFixed(1));f.append('file',blob,'take');
+ $('send').disabled=$('again').disabled=true;say('Sending. Keep this page open.');
+ Voice.call(f).then(function(){sent[cur.id]=(sent[cur.id]||0)+1;try{localStorage.setItem('voice-sent-'+Voice.project,JSON.stringify(sent))}catch(e){}
+  var done=cur.name,nx=S.filter(function(s){return !s.wait&&!sent[s.id]})[0];clear();if(nx)pick(nx);else list();say('Sent: '+done+'. '+(nx?'The next script is ready.':'That is all of them. Thank you!'))})
+ .catch(function(){say('It did not send, but your recording is still here. Check your connection and tap Send this one again.')})
+ .then(function(){$('send').disabled=$('again').disabled=false})};
+window.addEventListener('beforeunload',function(e){if(blob){e.preventDefault();e.returnValue=''}});
+})();
+</script>
+<script>(function(){function s(){try{parent.postMessage({id:'refinery-voice',type:'iframe-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}addEventListener('load',s);addEventListener('resize',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body)})();</script>
+</body></html>

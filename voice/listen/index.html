@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<title>Listen and pick | Refinery Aesthetics</title>
+<link rel="icon" href="../../assets/brand/refinery-tab-icon.png"><link rel="stylesheet" href="../voice.css"></head>
+<body><a class="skip" href="#main">Skip to recordings</a>
+<div class="wrap"><header><img class="logo" src="../../assets/brand/refinery-logo-light.webp" alt="Refinery Aesthetics">
+<h1>Listen and pick</h1><p class="sub">New recordings show up here by themselves. Pick the best one for each script.</p></header>
+<main id="main"><p class="status" id="status" role="status" aria-live="polite">Loading.</p><div id="out"></div></main></div>
+<script src="../api.js"></script>
+<script>
+(function(){
+var out=document.getElementById('out'),st=document.getElementById('status'),last='';
+if(!Voice.key){st.textContent='This link is missing its last part. Please open the full link.';return}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function load(msg){return Voice.call({action:'list'}).then(function(j){
+ var sig=j.takes.map(function(t){return t.id+t.picked}).join();if(sig===last&&!msg&&last)return;
+ if(!msg&&Array.prototype.some.call(document.querySelectorAll('audio'),function(a){return !a.paused}))return;last=sig||'none';
+ out.textContent='';j.scripts.forEach(function(s){var T=j.takes.filter(function(t){return t.script===s.id});if(s.wait&&!T.length)return;var c=el('section','card');c.appendChild(el('h2','',s.name));
+  if(!T.length)c.appendChild(el('p','small','Nothing recorded yet.'));
+  T.forEach(function(t,i){var d=el('div','take'+(t.picked?' picked':''));d.appendChild(el('p','',(t.picked?'\u2713 Your pick: ':'')+'Take '+(i+1)+', '+Math.round(t.seconds)+' seconds, '+new Date(t.created_at).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})));
+   var a=el('audio');a.controls=true;a.preload='metadata';a.src=t.url;a.setAttribute('aria-label',s.name+', take '+(i+1));d.appendChild(a);
+   if(!t.picked){var b=el('button','main','Pick take '+(i+1));b.type='button';b.setAttribute('aria-label','Pick take '+(i+1)+' for '+s.name);b.onclick=function(){b.disabled=true;Voice.call({action:'pick',id:t.id}).then(function(){return load('Picked take '+(i+1)+' for '+s.name+'.')}).catch(function(){b.disabled=false;st.textContent='That did not save. Please try again.'})};d.appendChild(b)}
+   c.appendChild(d)});out.appendChild(c)});
+ st.textContent=msg||(j.takes.length?j.takes.length+(j.takes.length===1?' recording':' recordings')+' so far.':'No recordings yet.')})
+ .catch(function(e){st.textContent=e.message==='locked'?'This link did not work. Please open the full link.':'The recordings did not load. Trying again in a minute.'})}
+load();setInterval(function(){if(!document.hidden)load()},45000);
+})();
+</script>
+<script>(function(){function s(){try{parent.postMessage({id:'refinery-voice-listen',type:'iframe-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}addEventListener('load',s);addEventListener('resize',s);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body)})();</script>
+</body></html>
