@@ -75,3 +75,7 @@ body .ra{--gold:#e0c8a7;--gold-lt:#eedcc3}
 body .ra-credits .rc-small,body .ra-credits a:hover{color:#e0c8a7}body .ra-credits .rc-badge{border-color:#e0c8a7}
 body .ra .on-light :focus-visible,body .ra .on-cream :focus-visible{outline-color:#8a6d3b}
 body .ra .on-light ol.steps li::before,body .ra .on-cream ol.steps li::before{color:#8a6d3b}
+
+/* Boulevard booking window: warm champagne tint instead of its built-in blue (Boulevard has no color setting).
+   The tint keeps black, white and brightness as they are and only changes hue. Delete this rule to undo. */
+.blvd-dialog.open::after{content:"";position:fixed;left:0;top:0;bottom:0;width:550px;max-width:100%;background:#d8cdbd;mix-blend-mode:color;pointer-events:none;z-index:2147483647}
