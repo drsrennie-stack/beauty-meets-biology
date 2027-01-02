@@ -74,3 +74,4 @@ body .ra .logo.logo span{font-family:'Jost',Arial,sans-serif!important;font-weig
 body .ra{--gold:#e0c8a7;--gold-lt:#eedcc3}
 body .ra-credits .rc-small,body .ra-credits a:hover{color:#e0c8a7}body .ra-credits .rc-badge{border-color:#e0c8a7}
 body .ra .on-light :focus-visible,body .ra .on-cream :focus-visible{outline-color:#8a6d3b}
+body .ra .on-light ol.steps li::before,body .ra .on-cream ol.steps li::before{color:#8a6d3b}
