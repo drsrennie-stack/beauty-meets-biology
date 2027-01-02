@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Record your voice | Refinery Aesthetics</title>
-<link rel="icon" href="../assets/brand/refinery-tab-icon.png"><link rel="stylesheet" href="voice.css?v=2"></head>
+<link rel="icon" href="../assets/brand/refinery-tab-icon.png"><link rel="stylesheet" href="voice.css?v=3"></head>
 <body><a class="skip" href="#main">Skip to recording</a>
 <div class="stage">
 <header><h1 class="vh">Record your voice, Refinery Aesthetics</h1>
@@ -16,8 +16,8 @@
 <div class="meter" id="meter" aria-hidden="true"><span id="bar"></span></div>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 <div class="btns one" id="ready"><button id="go" class="main" type="button">Record</button></div>
-<div id="review" hidden><audio id="play" controls aria-label="Your recording"></audio>
-<div class="btns two"><button type="button" id="again">Start over</button><button type="button" id="send" class="main">Send this one</button></div></div>
+<div id="review" hidden><audio id="play" controls aria-label="Your recording"></audio></div>
+<div class="btns two"><button type="button" id="again" disabled>Start over</button><button type="button" id="send" class="main" disabled>Send this one</button></div>
 </div></div></main></div>
 <script src="api.js"></script>
 <script>
@@ -31,12 +31,12 @@ Voice.call({action:'scripts'}).then(function(j){S=j.scripts;$('app').hidden=fals
 .catch(function(e){lock(e.message==='locked'?'This link did not work. Please open the full link you were sent.':'The scripts did not load. Check your connection and refresh the page.')});
 function list(){var d=$('pick');d.textContent='';S.forEach(function(s){var o=document.createElement('option');o.value=s.id;o.textContent=(sent[s.id]?'\u2713 ':'')+s.name+(s.wait?' (not ready yet)':sent[s.id]?' (sent)':'');o.disabled=!!s.wait;o.selected=s===cur;d.appendChild(o)});d.disabled=state!=='idle'}
 $('pick').onchange=function(){var v=this.value;if(blob&&!confirmLeave()){list();return}pick(S.filter(function(s){return s.id===v})[0])};
-function fit(){var k=$('kara');if(!k.clientHeight)return;var lo=15,hi=40;while(hi-lo>.5){var m=(lo+hi)/2;k.style.fontSize=m+'px';if(k.scrollHeight<=k.clientHeight&&k.scrollWidth<=k.clientWidth)lo=m;else hi=m}k.style.fontSize=lo+'px'}
+function fit(){var k=$('kara');if(!k.clientHeight)return;var lo=14,hi=40;while(hi-lo>.5){var m=(lo+hi)/2;k.style.fontSize=m+'px';if(k.scrollHeight<=k.clientHeight&&k.scrollWidth<=k.clientWidth)lo=m;else hi=m}k.style.fontSize=lo+'px'}
 if(window.ResizeObserver)new ResizeObserver(function(){requestAnimationFrame(fit)}).observe($('kara'));if(document.fonts)document.fonts.ready.then(fit);
 var leaveOk=false;function confirmLeave(){if(leaveOk){leaveOk=false;return true}leaveOk=true;say('You have a recording you have not sent. Send it first, or choose again to leave it.');return false}
-function pick(s){cur=s;clear();draw();list();fit();say('Read it through once, then tap Record.')}
+function pick(s){cur=s;clear();draw();list();fit();say('Tap Record when you\'re ready.')}
 function draw(){var k=$('kara');k.textContent='';cur.lines.forEach(function(l){var p=document.createElement('p');p.textContent=l;k.appendChild(p)})}
-function clear(){blob=null;leaveOk=false;$('review').hidden=true;$('ready').hidden=false;$('go').textContent='Record';$('go').className='main';if($('play').src){URL.revokeObjectURL($('play').src);$('play').removeAttribute('src')}}
+function clear(){blob=null;leaveOk=false;$('review').hidden=true;$('ready').hidden=false;$('again').disabled=$('send').disabled=true;$('go').textContent='Record';$('go').className='main';if($('play').src){URL.revokeObjectURL($('play').src);$('play').removeAttribute('src')}}
 function mic(){if(stream&&stream.active)return Promise.resolve();
  if(!navigator.mediaDevices||!window.MediaRecorder)return Promise.reject(new Error('no'));
  return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:true,autoGainControl:true,channelCount:1}}).then(function(s){stream=s;
@@ -48,19 +48,19 @@ function start(){state='wait';list();$('go').disabled=true;say('Allow the microp
  .catch(function(e){state='idle';$('go').disabled=false;list();say(e&&e.message==='no'?'This browser cannot record. Open this link in Safari or Chrome.':'The microphone is blocked. If you opened this from Messenger or Facebook, open the link in Safari or Chrome. Otherwise allow the microphone in your browser settings, then tap Record again.')})}
 function record(){var ty=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].filter(function(t){return MediaRecorder.isTypeSupported(t)})[0],ch=[];
  rec=new MediaRecorder(stream,ty?{mimeType:ty,audioBitsPerSecond:160000}:{});var r=rec;r.keep=true;r.ondataavailable=function(e){if(e.data.size)ch.push(e.data)};
- r.onstop=function(){blob=new Blob(ch,{type:(r.mimeType||ty||'audio/mp4').split(';')[0]});$('play').src=URL.createObjectURL(blob);$('ready').hidden=true;$('review').hidden=false;say('Listen, then send it or start over.')};
- r.start();state='rec';t0=performance.now();say('Recording. Tap Stop when you finish.');$('go').textContent='Stop';$('go').className='stop';
+ r.onstop=function(){blob=new Blob(ch,{type:(r.mimeType||ty||'audio/mp4').split(';')[0]});$('play').src=URL.createObjectURL(blob);$('ready').hidden=true;$('again').disabled=$('send').disabled=false;$('review').hidden=false;say('Listen, then send it or start over.')};
+ r.start();state='rec';$('again').disabled=false;t0=performance.now();say('Recording. Tap Stop when you finish.');$('go').textContent='Stop';$('go').className='stop';
  timer=setTimeout(function(){if(state==='rec')stop()},180000)}
 function stop(){secs=(performance.now()-t0)/1000;state='idle';clearTimeout(timer);$('bar').style.width=0;if(wake){wake.release();wake=null}rec.stop();
  stream.getTracks().forEach(function(t){t.stop()});stream=null;list()}
 $('go').onclick=function(){if(state==='idle')start();else if(state==='rec')stop();else if(state==='count'){clearInterval(timer);$('count').hidden=true;$('bar').style.width=0;state='idle';clear();list();say('Canceled.')}};
-$('again').onclick=function(){clear();start()};
+$('again').onclick=function(){if(state==='rec'){rec.onstop=null;stop()}clear();start()};
 $('send').onclick=function(){if(!blob)return;var f=new FormData();f.append('action','send');f.append('script',cur.id);f.append('seconds',secs.toFixed(1));f.append('file',blob,'take');
  $('send').disabled=$('again').disabled=true;say('Sending. Keep this page open.');
  Voice.call(f).then(function(){sent[cur.id]=(sent[cur.id]||0)+1;try{localStorage.setItem('voice-sent-'+Voice.project,JSON.stringify(sent))}catch(e){}
   var done=cur.name,nx=S.filter(function(s){return !s.wait&&!sent[s.id]})[0];clear();if(nx)pick(nx);else list();say('Sent: '+done+'. '+(nx?'The next script is ready.':'That is all of them. Thank you!'))})
  .catch(function(){say('It did not send, but your recording is still here. Check your connection and tap Send this one again.')})
- .then(function(){$('send').disabled=$('again').disabled=false})};
+ .then(function(){$('send').disabled=$('again').disabled=!blob})};
 window.addEventListener('beforeunload',function(e){if(blob){e.preventDefault();e.returnValue=''}});
 })();
 </script>
